@@ -1,4 +1,5 @@
 const createBasemap = require("./basemap");
+const resolveImageUrl = require("./chapter-media");
 
 $(window).on("load", function () {
   // function isElementInView(element) {
@@ -319,14 +320,13 @@ $(window).on("load", function () {
         wav: "audio",
       };
 
-      var mediaExt = c[medialink]
-        ? c[medialink].split(".").pop().toLowerCase()
-        : "";
+      const mediaUrl = resolveImageUrl(c[medialink] || "");
+      var mediaExt = mediaUrl.split(".").pop().toLowerCase();
       var mediaType = mediaTypes[mediaExt] || "img";
 
       if (mediaType) {
         media = $("<" + mediaType + ">", {
-          src: c[medialink],
+          src: mediaUrl,
           controls: mediaType === "audio" ? "controls" : "",
           alt: c["Chapter"],
         });
@@ -335,8 +335,8 @@ $(window).on("load", function () {
           getSetting("_enableLightbox") === "yes" ? true : false;
         if (enableLightbox && mediaType === "img") {
           var lightboxWrapper = $("<a></a>", {
-            "data-lightbox": c[medialink],
-            href: c[medialink],
+            "data-lightbox": mediaUrl,
+            href: mediaUrl,
             "data-title": c["Chapter"],
             "data-alt": c["Chapter"],
           });
